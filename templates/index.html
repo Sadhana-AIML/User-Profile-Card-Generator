@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile Card Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Profile Card Generator</h1>
+        <p class="subtitle">Create your own beautiful profile card</p>
+
+        <div class="form-box">
+            <form method="POST">
+
+                <label>Full Name</label>
+                <input type="text" name="name" placeholder="Enter your name" required>
+
+                <label>Bio</label>
+                <textarea name="bio" placeholder="Tell us about yourself" required></textarea>
+
+                <label>Profile Image URL</label>
+                <input type="url" name="image_url" placeholder="Paste image URL" required>
+
+                <button type="submit">Generate Profile Card</button>
+
+            </form>
+        </div>
+
+        {% if profile %}
+        <div class="profile-card">
+            <img src="{{ profile.image_url }}" alt="Profile Picture">
+            <h2>{{ profile.name }}</h2>
+            <p>{{ profile.bio }}</p>
+        </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
